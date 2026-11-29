@@ -1,0 +1,10 @@
+{
+  "hour": "2024-04-01-0",
+  "gzip_bytes": 81300710,
+  "pandas_seconds": 9.03200000000652,
+  "spark_seconds_excluding_startup": 12.375,
+  "spark_parquet_seconds": 2.687000000005355,
+  "groups": 13203,
+  "events": 15856,
+  "parquet_bytes": 567338
+}

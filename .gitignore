@@ -1,0 +1,29 @@
+# 每台开发机单独配置
+/settings.local.json
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+~$*
+
+# 清洗记录、运行日志和进程锁。训练会读取已选定的文本权重。
+/state/*
+!/state/reports/
+/state/reports/*
+!/state/reports/text_scale_selection.json
+
+# 放在工作区内的数据目录和大型实验产物
+/data/
+/cache/
+*.json.gz
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pth
+*.partial
+*.part

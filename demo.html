@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开源项目推荐</title>
+<style>
+:root{color-scheme:light;--ink:#172d2c;--line:#b8c9c2;--paper:#f5f6ed;--accent:#d7fc69}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Mono","Microsoft YaHei UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:38px 5vw 64px}header{padding:26px 0 20px;border-block:1px solid var(--ink)}
+h1{font-size:clamp(32px,5vw,62px);line-height:1.12;letter-spacing:-.05em;margin:0 0 14px}header p{margin:0;color:#435d55}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;margin-top:34px}
+label{display:block;font-weight:bold;margin-bottom:8px}select{width:100%;padding:10px;background:white;color:var(--ink);border:1px solid #728780;border-radius:4px;font:inherit}
+aside{align-self:start}aside h2{font-size:15px;margin:26px 0 8px}dl{display:grid;grid-template-columns:1fr auto;margin:0}
+dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dd{font-variant-numeric:tabular-nums}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between}.top h2{margin:0;font-size:23px}.top select{width:auto}
+ol{list-style:none;counter-reset:repo;padding:0;margin:18px 0}li{counter-increment:repo;position:relative;padding:16px 0 16px 42px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+li::before{content:counter(repo,decimal-leading-zero);position:absolute;left:0;top:20px;font-size:12px;color:#4d6b60}
+li:first-child{border-top:3px solid var(--ink)}li strong{font-size:18px;font-weight:650}li:first-child strong{background:var(--accent)}
+li p{font-size:13px;margin:6px 0 0;color:#475e53}#status{color:#714322}select:focus-visible{outline:3px solid #45866a}
+@media(max-width:700px){main{padding:20px 5vw}.layout{grid-template-columns:1fr;gap:26px}aside dl{grid-template-columns:1fr auto 1fr auto;column-gap:10px}.top h2{font-size:20px}}
+</style>
+<main><header><h1>开源项目推荐</h1><p id="context">正在读取训练图</p></header>
+<p id="status" role="status"></p><div class="layout"><aside><label for="user">历史开发者</label><select id="user"></select>
+<h2>训练期交互</h2><dl id="history"></dl></aside><section><div class="top"><h2>推荐仓库</h2>
+<select id="mode" aria-label="排序模型"><option value="personal">个性化排序</option><option value="popular">PR 热门排序</option></select>
+</div><ol id="repos"></ol></section></div></main>
+<script>
+const el=id=>document.getElementById(id);
+function node(tag,text){const element=document.createElement(tag);element.textContent=text;return element}
+async function get(url){const response=await fetch(url);if(!response.ok)throw Error('读取数据失败（HTTP '+response.status+'）');return response.json()}
+let version=0;
+async function update(){
+  const ticket=++version;
+  try{
+    const profile=await get('/api/users/'+encodeURIComponent(el('user').value)+'?mode='+el('mode').value);
+    if(ticket!==version)return;
+    const labels=['Star','Fork','Issue','PR','不同仓库'];
+    el('history').replaceChildren(...[...profile.behaviors,profile.degree].flatMap((value,i)=>[node('dt',labels[i]),node('dd',value)]));
+    el('repos').replaceChildren(...profile.results.map(repo=>{
+      const row=node('li','');row.append(node('strong',repo.name),node('p','训练图中有 '+repo.train_users+' 名开发者与其交互，其中 '+repo.pr_users+' 名提交过 PR'));
+      if(repo.bridge)row.append(node('p',repo.bridge.users+' 名开发者也参与过你交互过的 '+repo.bridge.repo));
+      return row;
+    }));
+    el('status').textContent=profile.results.length?'':'候选池中的仓库均已交互。';
+  }catch(error){el('status').textContent=error.message}
+}
+async function init(){
+  try{
+    const data=await get('/api/users');
+    el('context').textContent='2024 年 4 月 · 前 '+data.hours+' 小时 · '+data.users.length+' 名开发者 · '+data.items+' 个候选仓库';
+    el('user').replaceChildren(...data.users.map(user=>new Option(user.name+' · '+user.id,user.id)));
+    el('user').onchange=update;el('mode').onchange=update;await update();
+  }catch(error){el('status').textContent=error.message}
+}
+init();
+</script></html>

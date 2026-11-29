@@ -1,0 +1,41 @@
+{
+  "etl": {
+    "python": "3.12.7",
+    "packages": {
+      "pyspark": "4.0.1",
+      "py4j": "0.10.9.9",
+      "duckdb": "1.4.3",
+      "pyarrow": "16.1.0",
+      "pandas": "2.2.2"
+    }
+  },
+  "cuda_ranker": {
+    "python": "3.11.15",
+    "packages": {
+      "torch": "2.5.1",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1"
+    }
+  },
+  "encoders": {
+    "python": "3.12.11",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "transformers": "4.52.4",
+      "tokenizers": "0.21.4",
+      "faiss-cpu": "1.16.0",
+      "numpy": "2.2.6",
+      "safetensors": "0.8.0",
+      "huggingface-hub": "0.36.2"
+    }
+  },
+  "web": {
+    "python": "3.12.7",
+    "packages": {
+      "fastapi": "0.165.0",
+      "uvicorn": "0.54.0",
+      "pydantic": "2.14.4"
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU, 8188 MiB, 610.62"
+}

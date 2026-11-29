@@ -1,0 +1,398 @@
+{
+  "hours": 24,
+  "archive_bytes": 2776529169,
+  "event_parquet_bytes": 19759655,
+  "event_counts": {
+    "total": 563760,
+    "bot_rows": 130191,
+    "pr_author_missing": 0,
+    "retained": 428803
+  },
+  "cohorts": {
+    "degree5": {
+      "users": 6912,
+      "pairs": 88385,
+      "pr_users": 545,
+      "pr2_users": 370,
+      "pr3_users": 316
+    },
+    "weighted": {
+      "users": 8399,
+      "pairs": 79527,
+      "pr_users": 5270,
+      "pr2_users": 4937,
+      "pr3_users": 1040
+    },
+    "weighted_breadth": {
+      "users": 4945,
+      "pairs": 72619,
+      "pr_users": 1818,
+      "pr2_users": 1493,
+      "pr3_users": 1040
+    }
+  },
+  "repo_cuts": [
+    {
+      "m": 1,
+      "repos": 31950,
+      "pairs": 72619,
+      "pr_pairs": 6548,
+      "pr_users": 1818
+    },
+    {
+      "m": 2,
+      "repos": 4076,
+      "pairs": 44745,
+      "pr_pairs": 907,
+      "pr_users": 402
+    },
+    {
+      "m": 5,
+      "repos": 1437,
+      "pairs": 38547,
+      "pr_pairs": 205,
+      "pr_users": 101
+    }
+  ],
+  "popular_shares": [
+    {
+      "q": 0.01,
+      "star_share": 0.36737124144090505,
+      "pr_share": 0.021877340301789384
+    },
+    {
+      "q": 0.1,
+      "star_share": 0.6236262469128555,
+      "pr_share": 0.07479405344253413
+    }
+  ],
+  "automation_rules_version": 2,
+  "excluded": [
+    {
+      "automation_reason": "bot_login_suffix",
+      "events": 2852,
+      "users": 206,
+      "pr_events": 2553
+    },
+    {
+      "automation_reason": "github_app",
+      "events": 130191,
+      "users": 417,
+      "pr_events": 127779
+    },
+    {
+      "automation_reason": "self_identified_bot",
+      "events": 95,
+      "users": 1,
+      "pr_events": 95
+    },
+    {
+      "automation_reason": "test_fixture_repo",
+      "events": 1819,
+      "users": 3,
+      "pr_events": 1819
+    }
+  ],
+  "highest_pr_degrees_for_review": [
+    {
+      "user_id": 496956,
+      "username": "goruha",
+      "pr_repos": 142,
+      "organizations": 1
+    },
+    {
+      "user_id": 52489,
+      "username": "osterman",
+      "pr_repos": 118,
+      "organizations": 1
+    },
+    {
+      "user_id": 136437109,
+      "username": "isomergithub70",
+      "pr_repos": 92,
+      "organizations": 1
+    },
+    {
+      "user_id": 7216869,
+      "username": "sul-devops-team",
+      "pr_repos": 62,
+      "organizations": 3
+    },
+    {
+      "user_id": 84392119,
+      "username": "team-tf-cdk",
+      "pr_repos": 52,
+      "organizations": 2
+    },
+    {
+      "user_id": 5978,
+      "username": "brotherlogic",
+      "pr_repos": 50,
+      "organizations": 1
+    },
+    {
+      "user_id": 90142015,
+      "username": "cdklabs-automation",
+      "pr_repos": 44,
+      "organizations": 3
+    },
+    {
+      "user_id": 69777362,
+      "username": "terrorizer1980",
+      "pr_repos": 34,
+      "organizations": 2
+    },
+    {
+      "user_id": 1607653,
+      "username": "weblate",
+      "pr_repos": 30,
+      "organizations": 26
+    },
+    {
+      "user_id": 2269831,
+      "username": "doron2402",
+      "pr_repos": 30,
+      "organizations": 1
+    },
+    {
+      "user_id": 60070799,
+      "username": "nsmbot",
+      "pr_repos": 30,
+      "organizations": 1
+    },
+    {
+      "user_id": 5762108,
+      "username": "ssameerr",
+      "pr_repos": 28,
+      "organizations": 2
+    },
+    {
+      "user_id": 104583016,
+      "username": "aws-aemilia-cmh",
+      "pr_repos": 28,
+      "organizations": 1
+    },
+    {
+      "user_id": 104595665,
+      "username": "aws-aemilia-kix",
+      "pr_repos": 25,
+      "organizations": 1
+    },
+    {
+      "user_id": 48620990,
+      "username": "jeffmartson",
+      "pr_repos": 23,
+      "organizations": 1
+    },
+    {
+      "user_id": 161761531,
+      "username": "yakushabb",
+      "pr_repos": 23,
+      "organizations": 18
+    },
+    {
+      "user_id": 7658783,
+      "username": "hayasam",
+      "pr_repos": 22,
+      "organizations": 1
+    },
+    {
+      "user_id": 9564757,
+      "username": "just4jc",
+      "pr_repos": 22,
+      "organizations": 1
+    },
+    {
+      "user_id": 10381694,
+      "username": "pjreiniger",
+      "pr_repos": 22,
+      "organizations": 1
+    },
+    {
+      "user_id": 107764250,
+      "username": "Charlytoc",
+      "pr_repos": 22,
+      "organizations": 3
+    }
+  ],
+  "seconds": 14.92,
+  "candidate_protocols": [
+    {
+      "dataset": "24h_random_pr_s42_u0",
+      "target": "pr",
+      "users": 3657,
+      "items": 22708,
+      "eligible_users": 3657,
+      "before_warm_filter": [
+        [
+          0,
+          52604,
+          4458
+        ],
+        [
+          1,
+          5951,
+          357
+        ],
+        [
+          2,
+          5934,
+          336
+        ]
+      ],
+      "warm_pairs": 60461,
+      "sets": [
+        {
+          "split": 0,
+          "pairs": 52604,
+          "positive_pairs": 4458,
+          "positive_users": 1210
+        },
+        {
+          "split": 1,
+          "pairs": 3911,
+          "positive_pairs": 26,
+          "positive_users": 16
+        },
+        {
+          "split": 2,
+          "pairs": 3946,
+          "positive_pairs": 49,
+          "positive_users": 31
+        }
+      ],
+      "heldout_target_support": [
+        {
+          "split": 1,
+          "targets": 357,
+          "any_train": 46,
+          "cohort_train": 26
+        },
+        {
+          "split": 2,
+          "targets": 336,
+          "any_train": 70,
+          "cohort_train": 49
+        }
+      ]
+    },
+    {
+      "dataset": "24h_random_participation_s42_u0",
+      "target": "participation",
+      "users": 3658,
+      "items": 22713,
+      "eligible_users": 3658,
+      "before_warm_filter": [
+        [
+          0,
+          52630,
+          5067
+        ],
+        [
+          1,
+          5944,
+          401
+        ],
+        [
+          2,
+          5932,
+          385
+        ]
+      ],
+      "warm_pairs": 60480,
+      "sets": [
+        {
+          "split": 0,
+          "pairs": 52630,
+          "positive_pairs": 5067,
+          "positive_users": 1284
+        },
+        {
+          "split": 1,
+          "pairs": 3907,
+          "positive_pairs": 31,
+          "positive_users": 21
+        },
+        {
+          "split": 2,
+          "pairs": 3943,
+          "positive_pairs": 50,
+          "positive_users": 32
+        }
+      ],
+      "heldout_target_support": [
+        {
+          "split": 1,
+          "targets": 401,
+          "any_train": 57,
+          "cohort_train": 31
+        },
+        {
+          "split": 2,
+          "targets": 385,
+          "any_train": 79,
+          "cohort_train": 50
+        }
+      ]
+    },
+    {
+      "dataset": "24h_temporal_pr_s42_u0",
+      "target": "pr",
+      "users": 3816,
+      "items": 26377,
+      "eligible_users": 3816,
+      "before_warm_filter": [
+        [
+          0,
+          55453,
+          4778
+        ],
+        [
+          1,
+          4286,
+          258
+        ],
+        [
+          2,
+          742,
+          218
+        ]
+      ],
+      "warm_pairs": 55898,
+      "sets": [
+        {
+          "split": 0,
+          "pairs": 55453,
+          "positive_pairs": 4778,
+          "positive_users": 1340
+        },
+        {
+          "split": 1,
+          "pairs": 368,
+          "positive_pairs": 58,
+          "positive_users": 16
+        },
+        {
+          "split": 2,
+          "pairs": 77,
+          "positive_pairs": 2,
+          "positive_users": 2
+        }
+      ],
+      "heldout_target_support": [
+        {
+          "split": 1,
+          "targets": 258,
+          "any_train": 71,
+          "cohort_train": 58
+        },
+        {
+          "split": 2,
+          "targets": 218,
+          "any_train": 4,
+          "cohort_train": 2
+        }
+      ]
+    }
+  ]
+}

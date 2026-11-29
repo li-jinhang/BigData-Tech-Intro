@@ -1,0 +1,398 @@
+{
+  "hours": 168,
+  "archive_bytes": 16319467878,
+  "event_parquet_bytes": 123994145,
+  "event_counts": {
+    "total": 3367642,
+    "bot_rows": 411322,
+    "pr_author_missing": 0,
+    "retained": 2922797
+  },
+  "cohorts": {
+    "degree5": {
+      "users": 75396,
+      "pairs": 920696,
+      "pr_users": 10892,
+      "pr2_users": 6512,
+      "pr3_users": 4800
+    },
+    "weighted": {
+      "users": 78398,
+      "pairs": 797681,
+      "pr_users": 48247,
+      "pr2_users": 41693,
+      "pr3_users": 12303
+    },
+    "weighted_breadth": {
+      "users": 56016,
+      "pairs": 752917,
+      "pr_users": 25875,
+      "pr2_users": 19453,
+      "pr3_users": 12303
+    }
+  },
+  "repo_cuts": [
+    {
+      "m": 1,
+      "repos": 291929,
+      "pairs": 752917,
+      "pr_pairs": 77570,
+      "pr_users": 25875
+    },
+    {
+      "m": 2,
+      "repos": 66393,
+      "pairs": 527381,
+      "pr_pairs": 26524,
+      "pr_users": 13892
+    },
+    {
+      "m": 5,
+      "repos": 19476,
+      "pairs": 408240,
+      "pr_pairs": 11245,
+      "pr_users": 7306
+    }
+  ],
+  "popular_shares": [
+    {
+      "q": 0.01,
+      "star_share": 0.45494857319228227,
+      "pr_share": 0.04948561541210324
+    },
+    {
+      "q": 0.1,
+      "star_share": 0.7185566593004031,
+      "pr_share": 0.12928888916751824
+    }
+  ],
+  "automation_rules_version": 2,
+  "excluded": [
+    {
+      "automation_reason": "bot_login_suffix",
+      "events": 21316,
+      "users": 593,
+      "pr_events": 14758
+    },
+    {
+      "automation_reason": "github_app",
+      "events": 411322,
+      "users": 865,
+      "pr_events": 397393
+    },
+    {
+      "automation_reason": "self_identified_bot",
+      "events": 401,
+      "users": 1,
+      "pr_events": 401
+    },
+    {
+      "automation_reason": "test_fixture_repo",
+      "events": 11806,
+      "users": 3,
+      "pr_events": 11806
+    }
+  ],
+  "highest_pr_degrees_for_review": [
+    {
+      "user_id": 136437109,
+      "username": "isomergithub70",
+      "pr_repos": 260,
+      "organizations": 1
+    },
+    {
+      "user_id": 61610729,
+      "username": "baby636",
+      "pr_repos": 222,
+      "organizations": 1
+    },
+    {
+      "user_id": 69777362,
+      "username": "terrorizer1980",
+      "pr_repos": 193,
+      "organizations": 2
+    },
+    {
+      "user_id": 61872893,
+      "username": "architectbot",
+      "pr_repos": 187,
+      "organizations": 1
+    },
+    {
+      "user_id": 1607653,
+      "username": "weblate",
+      "pr_repos": 165,
+      "organizations": 115
+    },
+    {
+      "user_id": 25045188,
+      "username": "enterstudio",
+      "pr_repos": 159,
+      "organizations": 1
+    },
+    {
+      "user_id": 159936581,
+      "username": "environment-testing",
+      "pr_repos": 147,
+      "organizations": 1
+    },
+    {
+      "user_id": 496956,
+      "username": "goruha",
+      "pr_repos": 146,
+      "organizations": 3
+    },
+    {
+      "user_id": 28706372,
+      "username": "danielroe",
+      "pr_repos": 146,
+      "organizations": 96
+    },
+    {
+      "user_id": 7911893,
+      "username": "slskopytko",
+      "pr_repos": 141,
+      "organizations": 2
+    },
+    {
+      "user_id": 158862,
+      "username": "arlac77",
+      "pr_repos": 132,
+      "organizations": 6
+    },
+    {
+      "user_id": 6691194,
+      "username": "ekmixon",
+      "pr_repos": 126,
+      "organizations": 1
+    },
+    {
+      "user_id": 78621426,
+      "username": "MaxMood96",
+      "pr_repos": 125,
+      "organizations": 5
+    },
+    {
+      "user_id": 52489,
+      "username": "osterman",
+      "pr_repos": 118,
+      "organizations": 1
+    },
+    {
+      "user_id": 51971060,
+      "username": "armel50",
+      "pr_repos": 115,
+      "organizations": 1
+    },
+    {
+      "user_id": 45368589,
+      "username": "o-vuong",
+      "pr_repos": 93,
+      "organizations": 1
+    },
+    {
+      "user_id": 89271774,
+      "username": "prophecy-git-testing",
+      "pr_repos": 75,
+      "organizations": 1
+    },
+    {
+      "user_id": 106112202,
+      "username": "terraform-ibm-modules-ops",
+      "pr_repos": 74,
+      "organizations": 1
+    },
+    {
+      "user_id": 126655469,
+      "username": "jiongle1",
+      "pr_repos": 74,
+      "organizations": 2
+    },
+    {
+      "user_id": 8037512,
+      "username": "mclacore",
+      "pr_repos": 73,
+      "organizations": 1
+    }
+  ],
+  "seconds": 58.88,
+  "candidate_protocols": [
+    {
+      "dataset": "168h_random_pr_s42_u0",
+      "target": "pr",
+      "users": 40002,
+      "items": 219482,
+      "eligible_users": 40002,
+      "before_warm_filter": [
+        [
+          0,
+          532148,
+          52884
+        ],
+        [
+          1,
+          59184,
+          3895
+        ],
+        [
+          2,
+          59219,
+          3977
+        ]
+      ],
+      "warm_pairs": 614822,
+      "sets": [
+        {
+          "split": 0,
+          "pairs": 532148,
+          "positive_pairs": 52884,
+          "positive_users": 17825
+        },
+        {
+          "split": 1,
+          "pairs": 41327,
+          "positive_pairs": 1071,
+          "positive_users": 925
+        },
+        {
+          "split": 2,
+          "pairs": 41347,
+          "positive_pairs": 1123,
+          "positive_users": 980
+        }
+      ],
+      "heldout_target_support": [
+        {
+          "split": 1,
+          "targets": 3895,
+          "any_train": 1491,
+          "cohort_train": 1071
+        },
+        {
+          "split": 2,
+          "targets": 3977,
+          "any_train": 1598,
+          "cohort_train": 1123
+        }
+      ]
+    },
+    {
+      "dataset": "168h_random_participation_s42_u0",
+      "target": "participation",
+      "users": 39986,
+      "items": 219442,
+      "eligible_users": 39986,
+      "before_warm_filter": [
+        [
+          0,
+          532125,
+          65193
+        ],
+        [
+          1,
+          59161,
+          4878
+        ],
+        [
+          2,
+          59210,
+          4968
+        ]
+      ],
+      "warm_pairs": 614770,
+      "sets": [
+        {
+          "split": 0,
+          "pairs": 532125,
+          "positive_pairs": 65193,
+          "positive_users": 19916
+        },
+        {
+          "split": 1,
+          "pairs": 41310,
+          "positive_pairs": 1471,
+          "positive_users": 1254
+        },
+        {
+          "split": 2,
+          "pairs": 41335,
+          "positive_pairs": 1555,
+          "positive_users": 1340
+        }
+      ],
+      "heldout_target_support": [
+        {
+          "split": 1,
+          "targets": 4878,
+          "any_train": 2035,
+          "cohort_train": 1471
+        },
+        {
+          "split": 2,
+          "targets": 4968,
+          "any_train": 2153,
+          "cohort_train": 1555
+        }
+      ]
+    },
+    {
+      "dataset": "168h_temporal_pr_s42_u0",
+      "target": "pr",
+      "users": 44374,
+      "items": 234415,
+      "eligible_users": 44374,
+      "before_warm_filter": [
+        [
+          0,
+          574546,
+          65112
+        ],
+        [
+          1,
+          27503,
+          1418
+        ],
+        [
+          2,
+          23351,
+          1289
+        ]
+      ],
+      "warm_pairs": 599567,
+      "sets": [
+        {
+          "split": 0,
+          "pairs": 574546,
+          "positive_pairs": 65112,
+          "positive_users": 21089
+        },
+        {
+          "split": 1,
+          "pairs": 12769,
+          "positive_pairs": 314,
+          "positive_users": 272
+        },
+        {
+          "split": 2,
+          "pairs": 12252,
+          "positive_pairs": 382,
+          "positive_users": 324
+        }
+      ],
+      "heldout_target_support": [
+        {
+          "split": 1,
+          "targets": 1418,
+          "any_train": 421,
+          "cohort_train": 314
+        },
+        {
+          "split": 2,
+          "targets": 1289,
+          "any_train": 520,
+          "cohort_train": 382
+        }
+      ]
+    }
+  ]
+}

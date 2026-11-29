@@ -1,0 +1,9 @@
+{
+  "data_dir": "E:/GitHubRec/data",
+  "temp_dir": "E:/GitHubRec/cache",
+  "volume_guid": "",
+  "java_home": "",
+  "train_python": "",
+  "feature_python": "",
+  "desktop_pythonw": "pythonw.exe"
+}
