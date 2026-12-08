@@ -1,0 +1,178 @@
+{
+  "selected": {
+    "model": "lightgcn",
+    "view": "none",
+    "gamma": 1.0,
+    "pruning": "none",
+    "text_weight": 0.0
+  },
+  "test": {
+    "dataset": "720h_temporal_pr_s42_u0",
+    "epochs": 10,
+    "text_scale": 0.25,
+    "selection_metric": "ndcg@20",
+    "variants": [
+      [
+        "pop",
+        "none",
+        1.0,
+        "none",
+        1.0
+      ],
+      [
+        "mf",
+        "none",
+        1.0,
+        "none",
+        1.0
+      ],
+      [
+        "lightgcn",
+        "none",
+        1.0,
+        "none",
+        1.0
+      ],
+      [
+        "multirel",
+        "none",
+        1.0,
+        "none",
+        1.0
+      ],
+      [
+        "multirel",
+        "none",
+        0.5,
+        "none",
+        1.0
+      ]
+    ],
+    "results": [
+      {
+        "model": "pop",
+        "view": "none",
+        "gamma": 1.0,
+        "pruning": "none",
+        "text_weight": 0.0,
+        "metrics": {
+          "recall@10": 0.010416666666666666,
+          "ndcg@10": 0.006795499157280579,
+          "recall@20": 0.018140589569160998,
+          "ndcg@20": 0.00878626932553029,
+          "tail_recall@20": 0.008630856652728638,
+          "users": 4704,
+          "coverage@20": 2.865700431534958e-05,
+          "head_exposure@20": 0.5514668367346939,
+          "tail_target_users": 3109,
+          "content_subgroups": {}
+        }
+      },
+      {
+        "model": "mf",
+        "view": "none",
+        "gamma": 1.0,
+        "pruning": "none",
+        "text_weight": 0.0,
+        "metrics": {
+          "recall@10": 0.13949627470035636,
+          "ndcg@10": 0.08712453102834568,
+          "recall@20": 0.16990858843537412,
+          "ndcg@20": 0.09548864845567752,
+          "tail_recall@20": 0.2243754690682963,
+          "users": 4704,
+          "coverage@20": 0.019896854547915992,
+          "head_exposure@20": 0.4945897108843537,
+          "tail_target_users": 3109,
+          "content_subgroups": {}
+        }
+      },
+      {
+        "model": "lightgcn",
+        "view": "none",
+        "gamma": 1.0,
+        "pruning": "none",
+        "text_weight": 0.0,
+        "metrics": {
+          "recall@10": 0.18356591148364101,
+          "ndcg@10": 0.11136227140430009,
+          "recall@20": 0.23817512620127412,
+          "ndcg@20": 0.12613138743993782,
+          "tail_recall@20": 0.29847600667800084,
+          "users": 4704,
+          "coverage@20": 0.012423305456985343,
+          "head_exposure@20": 0.545610119047619,
+          "tail_target_users": 3109,
+          "content_subgroups": {}
+        }
+      },
+      {
+        "model": "multirel",
+        "view": "none",
+        "gamma": 1.0,
+        "pruning": "none",
+        "text_weight": 0.0,
+        "metrics": {
+          "recall@10": 0.18027911065219737,
+          "ndcg@10": 0.10643625484863287,
+          "recall@20": 0.23951339960587406,
+          "ndcg@20": 0.12236611847848851,
+          "tail_recall@20": 0.2977614912159782,
+          "users": 4704,
+          "coverage@20": 0.013854179327627624,
+          "head_exposure@20": 0.5463966836734694,
+          "tail_target_users": 3109,
+          "content_subgroups": {}
+        }
+      },
+      {
+        "model": "multirel",
+        "view": "none",
+        "gamma": 0.5,
+        "pruning": "none",
+        "text_weight": 0.0,
+        "metrics": {
+          "recall@10": 0.1790656044163697,
+          "ndcg@10": 0.10630342171828501,
+          "recall@20": 0.23896422160133896,
+          "ndcg@20": 0.12240299785559271,
+          "tail_recall@20": 0.2983779809768874,
+          "users": 4704,
+          "coverage@20": 0.013868013743504,
+          "head_exposure@20": 0.544579081632653,
+          "tail_target_users": 3109,
+          "content_subgroups": {}
+        }
+      }
+    ],
+    "valid_winner": {
+      "model": "lightgcn",
+      "view": "none",
+      "gamma": 1.0,
+      "pruning": "none",
+      "text_weight": 0.0
+    },
+    "popular_star_attenuation_paired_ci95": {
+      "recall@10": {
+        "delta": -0.0012135062358276643,
+        "lo": -0.003188996952947846,
+        "hi": 0.0007971938775510204
+      },
+      "recall@20": {
+        "delta": -0.0005491780045351473,
+        "lo": -0.0023561507936507935,
+        "hi": 0.0012759530895691588
+      },
+      "ndcg@10": {
+        "delta": -0.00013283313034790923,
+        "lo": -0.0008671763808041115,
+        "hi": 0.0006435517073470031
+      },
+      "ndcg@20": {
+        "delta": 3.687937710422498e-05,
+        "lo": -0.0005805573844128211,
+        "hi": 0.0006972237957529679
+      }
+    }
+  }
+}
