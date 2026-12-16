@@ -10,7 +10,7 @@ import time
 import numpy as np
 import torch
 from torch import nn
-from torch.nn.functional import softplus
+from torch.nn.functional import leaky_relu, normalize, softplus
 
 from storage import DATA, load_json, save_json
 
@@ -42,6 +42,30 @@ class Ranker(nn.Module):
         if self.item_graph is not None:
             item = item + torch.sparse.mm(self.item_graph, self.initial[self.nusers :])
         return user, item
+
+
+class NGCF(nn.Module):
+    def __init__(self, nusers, nitems, dim, graphs, msg_dropout=0.1):
+        super().__init__()
+        self.initial = nn.Parameter(torch.empty(nusers + nitems, dim))
+        nn.init.normal_(self.initial, std=0.05)
+        self.w1 = nn.Linear(dim, dim)
+        self.w2 = nn.Linear(dim, dim)
+        nn.init.xavier_uniform_(self.w1.weight)
+        nn.init.xavier_uniform_(self.w2.weight)
+        nn.init.zeros_(self.w1.bias)
+        nn.init.zeros_(self.w2.bias)
+        self.msg_dropout = nn.Dropout(msg_dropout)
+        self.graphs, self.nusers = graphs, nusers
+
+    def forward(self):
+        x = self.initial
+        side = torch.sparse.mm(self.graphs[0], x)
+        sum_emb = leaky_relu(self.w1(x + side), negative_slope=0.2)
+        bi_emb = leaky_relu(self.w2(x * side), negative_slope=0.2)
+        prop = normalize(self.msg_dropout(sum_emb + bi_emb), p=2, dim=1)
+        out = torch.cat([x, prop], dim=1)
+        return out[: self.nusers], out[self.nusers :]
 
 
 def grouped(u, i):
@@ -83,6 +107,7 @@ def evaluate(model, pop, seen, truth, head, by_user=None, coverage=None):
         return {"users": 0}
     device = pop.device
     if model is not None:
+        model.eval()
         users, items = model()
     else:
         popular=np.argsort(-pop.cpu().numpy(),kind="stable").tolist()
@@ -181,8 +206,10 @@ def run(args):
     )
     graphs = []
     graph_inputs = []
-    if args.model in ("lightgcn", "merged-content"):
+    graph_protect = []
+    if args.model in ("lightgcn", "ngcf", "merged-content"):
         graph_inputs.append((u[sel], i[sel], np.ones(sel.sum())))
+        graph_protect.append(b[sel, 3] > 0)
     if args.model in ("multirel", "multirel-content"):
         for behavior in range(4):
             mask = sel & (b[:, behavior] > 0)
@@ -190,6 +217,7 @@ def run(args):
             if behavior == 0:
                 weights[head[i[mask]]] = args.gamma
             graph_inputs.append((u[mask], i[mask], weights))
+            graph_protect.append(np.full(mask.sum(), behavior == 3, dtype=bool))
     graphs = [adjacency(a, b, nu, ni, w, device) for a, b, w in graph_inputs]
     item_graph = None
     if args.model.endswith("-content"):
@@ -207,12 +235,19 @@ def run(args):
             matrix.shape,
             device=device,
         ).coalesce()
-    model = None if args.model == "pop" else Ranker(nu, ni, args.dim, graphs, item_graph).to(device)
+    if args.model == "pop":
+        model = None
+    elif args.model == "ngcf":
+        model = NGCF(nu, ni, args.dim, graphs, msg_dropout=args.msg_dropout).to(device)
+    else:
+        model = Ranker(nu, ni, args.dim, graphs, item_graph).to(device)
     out = (
         root
         / "runs"
         / f"{args.model}_{args.modality}_g{args.gamma}_s{args.seed}_d{args.dim}_{args.pruning}"
     )
+    if args.pruning != "none" and args.keep_rate != 0.8:
+        out = out.with_name(out.name + f"_kr{args.keep_rate:g}")
     if item_graph is not None and args.text_weight != 1.0:
         out = out.with_name(out.name + f"_text{args.text_weight}")
     out.mkdir(parents=True, exist_ok=True)
@@ -249,11 +284,21 @@ def run(args):
         from tempfile import TemporaryDirectory
 
         with torch.no_grad():
+            model.eval()
             user_vectors, item_vectors = model()
+            item_deg = np.bincount(i[sel], minlength=ni).astype("int32")
+            item_init = model.initial[nu:].detach().cpu().numpy()
             with TemporaryDirectory(dir=out) as temp:
                 path = Path(temp) / "inference.npz"
-                np.savez(path, user=user_vectors.cpu().numpy(), item=item_vectors.cpu().numpy(),
-                         users=g["users"], items=g["items"])
+                np.savez(
+                    path,
+                    user=user_vectors.cpu().numpy(),
+                    item=item_vectors.cpu().numpy(),
+                    item_init=item_init,
+                    item_deg=item_deg,
+                    users=g["users"],
+                    items=g["items"],
+                )
                 os.replace(path, out / path.name)
         return {"exported": str(out / "inference.npz")}
     clock = time.monotonic()
@@ -273,7 +318,7 @@ def run(args):
                 out / "completed.json", {"epochs": args.epochs, "graph_file_sha256": fingerprint}
             )
         return result
-    optimizer = torch.optim.Adam(model.parameters(), lr=0.003)
+    optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
     best = -1.0
     history = {
         "source": "validation_replay" if args.history_only else "training",
@@ -285,24 +330,42 @@ def run(args):
     for epoch in range(args.epochs):
         if args.pruning != "none":
             training_graphs = []
-            for rel, (a, b, w) in enumerate(graph_inputs):
-                keep_rate = (
-                    1.0
-                    if args.pruning == "protect-pr" and len(graph_inputs) == 4 and rel == 3
-                    else 0.8
-                )
-                keep_count = int(np.ceil(keep_rate * len(a)))
-                if keep_count == len(a):
-                    training_graphs.append(graphs[rel])
-                    continue
-                prob = 1 / np.sqrt(
-                    np.bincount(a, minlength=nu)[a].astype(float) * np.bincount(b, minlength=ni)[b]
-                )
-                idx = pruning_rng.choice(
-                    len(a), size=keep_count, replace=False, p=prob / prob.sum()
-                )
+            for rel, ((a, b, w), protected) in enumerate(zip(graph_inputs, graph_protect)):
+                if args.pruning == "protect-pr":
+                    fixed = np.flatnonzero(protected)
+                    pool = np.flatnonzero(~protected)
+                    if not len(pool):
+                        training_graphs.append(graphs[rel])
+                        continue
+                    keep_count = int(np.ceil(args.keep_rate * len(pool)))
+                    if keep_count >= len(pool):
+                        training_graphs.append(graphs[rel])
+                        continue
+                    deg_u = np.bincount(a, minlength=nu).astype(float)
+                    deg_i = np.bincount(b, minlength=ni).astype(float)
+                    prob = 1.0 / np.sqrt(deg_u[a[pool]] * deg_i[b[pool]])
+                    sampled = pool[
+                        pruning_rng.choice(len(pool), size=keep_count, replace=False, p=prob / prob.sum())
+                    ]
+                    idx = np.concatenate([fixed, sampled])
+                else:
+                    keep_count = int(np.ceil(args.keep_rate * len(a)))
+                    if keep_count >= len(a):
+                        training_graphs.append(graphs[rel])
+                        continue
+                    if args.pruning == "random":
+                        idx = pruning_rng.choice(len(a), size=keep_count, replace=False)
+                    else:
+                        prob = 1.0 / np.sqrt(
+                            np.bincount(a, minlength=nu)[a].astype(float)
+                            * np.bincount(b, minlength=ni)[b]
+                        )
+                        idx = pruning_rng.choice(
+                            len(a), size=keep_count, replace=False, p=prob / prob.sum()
+                        )
                 training_graphs.append(adjacency(a[idx], b[idx], nu, ni, w[idx], device))
             model.graphs = training_graphs
+        model.train()
         losses = []
         for batch in np.array_split(
             rng.permutation(len(pu)), (len(pu) + args.batch - 1) // args.batch
@@ -320,11 +383,17 @@ def run(args):
             reg = (
                 init[a].square().sum() + init[p + nu].square().sum() + init[n + nu].square().sum()
             ) / len(batch)
+            if isinstance(model, NGCF):
+                reg = reg + 0.1 * (
+                    model.w1.weight.square().sum() + model.w2.weight.square().sum()
+                ) / len(batch)
             loss = loss + 1e-4 * reg
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
             losses.append(loss.detach().item())
+        del U, I, loss
+        torch.cuda.empty_cache()
         model.graphs = graphs
         result = evaluate(model, pop, seen, truth, head, coverage=coverage)
         result.update(
@@ -353,7 +422,7 @@ if __name__ == "__main__":
     p.add_argument("dataset")
     p.add_argument(
         "--model",
-        choices=["pop", "mf", "lightgcn", "multirel", "merged-content", "multirel-content"],
+        choices=["pop", "mf", "ngcf", "lightgcn", "multirel", "merged-content", "multirel-content"],
         default="mf",
     )
     p.add_argument("--modality", choices=["none", "text", "both"], default="none")
@@ -363,7 +432,12 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--gamma", type=float, default=1.0)
     p.add_argument("--text-weight", type=float, default=1.0)
-    p.add_argument("--pruning", choices=["none", "uniform-rate", "protect-pr"], default="none")
+    p.add_argument(
+        "--pruning", choices=["none", "random", "uniform-rate", "protect-pr"], default="none"
+    )
+    p.add_argument("--keep-rate", type=float, default=0.8)
+    p.add_argument("--msg-dropout", type=float, default=0.1)
+    p.add_argument("--lr", type=float, default=0.003)
     p.add_argument("--test", action="store_true")
     p.add_argument("--valid-only", action="store_true")
     p.add_argument("--history-only", action="store_true", help="Replay training and save only epoch validation history")

@@ -36,7 +36,17 @@ def ready_index(dataset, run):
 
         config = load_json(root / "training.json")["config"]
         args = [str(GPU_PYTHON), str(PROJECT / "train.py"), dataset, "--export"]
-        for key in ("model", "modality", "gamma", "dim", "seed", "pruning", "text_weight"):
+        for key in (
+            "model",
+            "modality",
+            "gamma",
+            "dim",
+            "seed",
+            "pruning",
+            "keep_rate",
+            "msg_dropout",
+            "text_weight",
+        ):
             if key in config:
                 args.extend(["--" + key.replace("_", "-"), str(config[key])])
         subprocess.run(
@@ -76,6 +86,7 @@ def metric_rows(dataset):
 def model_label(config):
     model = {
         "lightgcn": "LightGCN",
+        "ngcf": "NGCF",
         "mf": "BPR-MF",
         "pop": "PR 热门",
         "merged-content": "合并行为图",
@@ -87,7 +98,13 @@ def model_label(config):
     if config["model"].endswith("-content"):
         model += f" · 文本 {config.get('text_weight', 1):g}"
     if config["pruning"] != "none":
-        model += " · " + config["pruning"]
+        pruning_name = {
+            "random": "随机剪枝",
+            "uniform-rate": "FREEDOM 剪枝",
+            "protect-pr": "保护PR剪枝",
+        }.get(config["pruning"], config["pruning"])
+        kr = config.get("keep_rate", 0.8)
+        model += f" · {pruning_name}" + (f" {kr:g}" if kr != 0.8 else "")
     return model
 
 

@@ -1,6 +1,24 @@
-# GitHub 开源项目推荐课程设计
+# 大规模 GitHub 行为日志的开源项目推荐系统
 
-主实验在 2024 年 4 月的公开事件中随机留出开发者—仓库对，预测隐藏的 PR 关系。时序实验另行按 UTC 划窗。四月共 720 个小时包。实际完成的小时数、覆盖率和模型指标以运行产物为准。
+> 《大数据技术导论》课程设计项目：基于 2024 年 4 月完整 720 小时 GH Archive 公开行为日志（1.59 亿条原始事件），构建覆盖 Spark/DuckDB 大数据清洗审计、多基线图协同对照、原创 **IGD-GCN** 推荐模型与交互式综合展示平台的端到端开源项目推荐系统。
+
+主实验在 2024 年 4 月的公开事件中随机留出开发者—仓库对，预测隐藏的 PR 关系（`720h_random_pr_s42_u0`，985,297 候选仓库）；时序实验另行按 UTC 划窗预测未来周首次 PR 参与（`720h_temporal_pr_s42_u0`，984,782 候选仓库）。
+
+## 最新核心实验结果（720h 全目录精确评估，dim=64，10 epochs）
+
+| 模型 | Random Test NDCG@20 | Random Test Recall@20 | Random Tail R@20 | Random Head Exp | Temporal Test NDCG@20 | Temporal Test Recall@20 |
+|---|---:|---:|---:|---:|---:|---:|
+| `PR Popular` | `0.00994` | `0.02113` | `0.01362` | `60.09%` | `0.00879` | `0.01780` |
+| `NGCF (lr=0.001)` | `0.05758` | `0.10235` | `0.14203` | `20.60%` | `0.03403` | `0.06284` |
+| `MF-BPR` | `0.14400` | `0.21875` | `0.28138` | `49.74%` | `0.09549` | `0.16991` |
+| `LightGCN (base)` | `0.18835` | `0.32363` | `0.39009` | `53.15%` | `0.12613` | `0.23818` |
+| `LightGCN + Random DropEdge (0.8)` | `0.19289` | `0.32920` | `0.39767` | `49.68%` | `0.12886` | `0.24234` |
+| `LightGCN + FREEDOM (0.6)` | `0.20764` | `0.34523` | `0.41395` | `40.48%` | `0.14090` | `0.26065` |
+| `LightGCN + FREEDOM (0.5)` | `0.20865` | `0.34444` | `0.41727` | `37.63%` | `0.13962` | `0.25880` |
+| **`IGD-GCN (原创模型, seed=42)`** | **`0.26755`** | **`0.42502`** | **`0.50466`** | **`33.31%`** | **`0.18589`** | **`0.32883`** |
+| **`IGD-GCN (3 种子 Mean ± Std)`** | **`0.26533 ± 0.00198`** | **`0.42385 ± 0.00165`** | **`0.50406 ± 0.00131`** | **`33.93% ± 0.56%`** | **`0.18673 ± 0.00228`** | **`0.33010 ± 0.00111`** |
+
+- 完整实验归档：[IGD-GCN 原创模型与消融报告](docs/experiments/2024-04-pr-igd-gcn/README.md) · [NGCF 与 FREEDOM 度敏感剪枝对照报告](docs/experiments/2024-04-pr-ngcf-freedom-dropout/README.md) · [720h 复现基线报告](docs/experiments/2024-04-pr-reproduction/README.md)
 
 ## 团队开发
 
@@ -8,8 +26,10 @@
 |---|---|
 | 下载 GH Archive、清洗和核对数据 | `fetch.py`、`pipeline.py`、`audit.py` |
 | 划分数据集、提取仓库文本和构建特征 | `dataset.py`、`archive_text.py`、`features.py` |
-| 训练、评测和生成实验报告 | `train.py`、`experiments.py`、`study.py`、`report.py` |
-| 修改桌面或网页演示 | `desktop.py`、`epoch_chart.py`、`serve.py`、`demo.html`，共用 `recommendation.py` |
+| 基线训练（MF / NGCF / LightGCN / FREEDOM）与评测 | `train.py`、`experiments.py`、`study.py`、`report.py` |
+| 原创模型 **IGD-GCN** 训练、消融与导出 | `igd_gcn.py` |
+| **综合展示平台（推荐，含曲线实验室与实时 GitHub Fold-in）** | `studio.py`、`ui/studio.html`、`启动综合展示平台.cmd` |
+| 传统桌面或旧版网页演示 | `desktop.py`、`epoch_chart.py`、`serve.py`、`demo.html`，共用 `recommendation.py` |
 
 复核已有结果可以直接查阅 [720 小时数据审计](docs/audits/720h.md)、[各阶段审计](docs/audits/)、[格式对照实验](docs/benchmarks/matched_format_benchmark.json)和[课程汇报 PPT](GitHub开源项目推荐_课程设计汇报.pptx)。这些资料可以独立阅读。原始归档、Parquet、模型权重和推理向量保存在各自的实验盘上。
 
@@ -82,6 +102,16 @@ python train.py 720h_random_pr_s42_u5000 --model multirel --gamma 0.5
 本地月度任务在启动时立即巡检，此后每 20 分钟把完成小时数、最新归档小时、清洗进程状态和缓存占用写入 `state/cleaning-checks.jsonl`。等待期间每 30 秒查看月度审计标记。720 个小时全部提交、月度审计通过且两份关系快照就绪后，自动开始随机划分、训练和时序对照。进程锁覆盖等待和训练阶段。电脑休眠期间计时任务暂停；系统重启后，可重新运行上述月度命令和 `python supervise.py` 续跑。
 
 编码使用本地冻结的 `BAAI/bge-small-en-v1.5`，通过 Transformers 读取最后一层的 CLS 向量并做 L2 归一化。对有文本的仓库按余弦相似度寻找最多 10 个邻居，归一化边权后，把邻居的可学习仓库向量按文本系数加到目标仓库的行为表示上。随机评测在全图和有文本目标的子集上同时报告 Recall@10、NDCG@10、Recall@20、NDCG@20。Valid NDCG@20 用于选择检查点。
+
+## 综合展示平台（Web Studio）
+
+`studio.py` 与 `ui/studio.html` 构成独立的交互式综合展示平台（默认搭载 `IGD-GCN` 引擎，支持在「训练曲线实验室」查看双协议逐轮验证曲线、在「我的 GitHub 实时推荐」通过零重训 Fold-in 对任意真实 GitHub 账号或自定义种子生成推荐、并在「历史开发者演示」查看历史开发者的个性化与热门基线对比）。
+
+将权重包解压到项目根目录的 `weights_pack/` 后（或在 `settings.local.json` 配置已训练的 `data_dir`），直接双击 `启动综合展示平台.cmd`，或运行：
+
+```powershell
+python studio.py --host 127.0.0.1 --port 8788 --open
+```
 
 ## 桌面演示
 

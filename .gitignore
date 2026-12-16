@@ -27,3 +27,5 @@ __pycache__/
 *.pth
 *.partial
 *.part
+/weights_pack/
+*.zip
