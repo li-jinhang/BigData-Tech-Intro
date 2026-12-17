@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>Web Studio · GitHub 开源项目推荐</title>
 <style>
 :root {
-  color-scheme: dark;
-  --bg:#0b1018; --panel:#131c29; --raised:#1d293a; --ink:#f1f5fa; --muted:#b2c0d2;
-  --grid:#304055; --control:#657991; --active:#ffc45b; --on-active:#201707; --igd:#2dd4bf;
-  --focus:#94c8ff; --error:#ff938f; --ok:#7ce1ad;
+  color-scheme: light;
+  --bg:#f3f6fb; --panel:#ffffff; --field:#fbfcff; --raised:#edf2f8; --ink:#15243a; --muted:#516278;
+  --grid:#dbe4ee; --plot-grid:#e3eaf3; --control:#74859c;
+  --active:#244fba; --active-hover:#193d99; --active-soft:#ebf1ff; --on-active:#ffffff;
+  --focus:#155bd5; --error:#a22d39; --error-soft:#fff2f3;
+  --igd:#08776d; --igd-soft:#eaf7f4; --freedom:#9b5a0c; --lightgcn:#516174;
+  --dropedge:#1e63ae; --ngcf:#b83d4b; --mf:#743fb1;
   --font:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
   --mono:Consolas,"SFMono-Regular",monospace;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
@@ -30,7 +34,7 @@ button,input,select {font:inherit;color:inherit}
 button,select,summary {cursor:pointer}
 button,select,input[type="text"],input[type="password"],input[type="search"] {
   min-width:0;min-height:40px;border:1px solid var(--control);border-radius:var(--r-control);
-  padding:7px 12px;background:var(--bg);
+  padding:7px 12px;background:var(--field);
 }
 button {display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
 button:enabled,summary {transition:background-color 120ms}
@@ -51,27 +55,29 @@ code,.numeric,time {font-family:var(--mono);font-variant-numeric:tabular-nums}
 .section-head {display:flex;min-width:0;align-items:center;justify-content:space-between;gap:var(--s2);flex-wrap:wrap}
 .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .shell {width:min(1360px,calc(100% - 2 * var(--page-pad)));margin-inline:auto;min-width:0}
-.topbar {border-bottom:1px solid var(--grid)}
+.topbar {background:var(--panel);border-bottom:1px solid var(--grid)}
 .topbar .shell {min-height:calc(var(--top) - 1px);display:flex;justify-content:space-between;align-items:center;gap:var(--s4)}
-.brand {font-weight:700;white-space:nowrap}
+.brand {display:flex;flex:none;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.brand-mark {display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-control);background:var(--active-soft);color:var(--ink)}
+.brand-mark svg {display:block;width:22px;height:22px}
 .nav {display:flex;gap:var(--s5);align-self:stretch;min-width:0}
 .nav button {white-space:nowrap;min-width:0;padding:0 8px;border:0;border-radius:0;border-bottom:3px solid transparent;background:transparent}
-.nav button[aria-current="page"] {border-bottom-color:var(--active);color:var(--active);font-weight:700}
+.nav button[aria-current="page"] {background:var(--active-soft);border-bottom-color:var(--active);color:var(--active);font-weight:700}
 .short-label {display:none}
 .stage {margin-block:var(--top-space) 28px}
-.panel {background:var(--panel);border-radius:var(--r-panel);box-shadow:inset 0 0 0 1px var(--grid);min-width:0}
+.panel {background:var(--panel);border-radius:var(--r-panel);box-shadow:inset 0 0 0 1px var(--grid),0 2px 5px #15243a09;min-width:0}
 .padded {padding:var(--s4)}
-.segment {display:flex;min-width:0;gap:2px;padding:2px;border-radius:var(--r-control);background:var(--panel)}
-.segment button {min-width:0;min-height:calc(var(--control-h) - 4px);border-color:transparent;white-space:nowrap}
-.segment button[aria-pressed="true"] {background:var(--raised);border-color:var(--active);color:var(--active)}
+.segment {display:flex;min-width:0;gap:2px;padding:2px;border-radius:var(--r-control);background:var(--raised)}
+.segment button {min-width:0;min-height:calc(var(--control-h) - 4px);border-color:transparent;background:transparent;white-space:nowrap}
+.segment button[aria-pressed="true"] {background:var(--panel);border-color:var(--active);color:var(--active)}
 .segment button[aria-pressed="true"]::before {content:"✓";font-size:12px;line-height:1}
 .primary {background:var(--active);color:var(--on-active);border-color:var(--active);font-weight:700}
-.primary:hover:enabled {background:#ffd68d}
+.primary:hover:enabled {background:var(--active-hover)}
 .tag {display:inline-flex;align-items:center;flex:none;max-width:100%;padding:1px 6px;border:1px solid var(--control);border-radius:var(--r-tag);font-size:13px;line-height:20px;white-space:nowrap}
-.tag.tail {border-color:var(--igd);color:var(--igd)}
+.tag.tail {background:var(--igd-soft);border-color:var(--igd);color:var(--igd)}
 .feedback {display:grid;gap:8px;min-width:0;min-height:0;font-size:14px;line-height:20px;overflow-wrap:anywhere}
 .feedback:empty {display:none}
-.feedback .error {color:var(--error)}
+.feedback .error {padding:8px 10px;border-radius:var(--r-control);background:var(--error-soft);color:var(--error)}
 .state {display:grid;gap:12px;justify-items:start;align-content:center;padding:16px;min-height:104px;color:var(--muted);overflow-wrap:anywhere}
 .state p {max-width:68ch}
 .skeleton {min-height:0;background:var(--raised);border-radius:var(--r-control)}
@@ -87,8 +93,8 @@ code,.numeric,time {font-family:var(--mono);font-variant-numeric:tabular-nums}
 .lab-axis {display:flex;min-width:0;gap:8px}
 .lab-axis label {min-width:0;display:flex;align-items:center;gap:6px}
 .lab-axis select {max-width:190px}
-.diff-strip {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) auto;align-items:center;gap:12px;min-height:var(--delta-h);padding:8px 14px}
-.diff-strip .delta {font-size:28px;line-height:36px;font-weight:700;white-space:nowrap;text-align:right}
+.diff-strip {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) auto;align-items:center;gap:12px;min-height:var(--delta-h);padding:8px 14px;background:var(--active-soft)}
+.diff-strip .delta {color:var(--active);font-size:28px;line-height:36px;font-weight:700;white-space:nowrap;text-align:right}
 .diff-pair {display:flex;justify-content:flex-end;align-items:center;gap:12px;min-width:0}
 .delta-model {display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
 .delta-model .numeric {font-weight:700}
@@ -112,7 +118,7 @@ code,.numeric,time {font-family:var(--mono);font-variant-numeric:tabular-nums}
 .chart-stage .loading-chart {height:100%}
 .chart-stage .state {min-height:100%}
 .chart-stage .plot-point {cursor:crosshair}
-.plot-tip {position:absolute;z-index:1;pointer-events:none;max-width:calc(100% - 16px);padding:8px;background:var(--bg);border:1px solid var(--control);border-radius:8px;font-size:13px;line-height:19px}
+.plot-tip {position:absolute;z-index:1;pointer-events:none;max-width:calc(100% - 16px);padding:8px;background:var(--panel);border:1px solid var(--control);border-radius:8px;box-shadow:0 4px 16px #15243a1c;font-size:13px;line-height:19px}
 .tip-row {display:flex;justify-content:space-between;gap:12px}
 .surfer {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;min-height:var(--surfer-h)}
 .surfer button {min-height:var(--surfer-h);padding-block:3px}
@@ -129,6 +135,7 @@ code,.numeric,time {font-family:var(--mono);font-variant-numeric:tabular-nums}
 .ranks th {height:32px;color:var(--muted);font-size:14px;font-weight:500}
 .ranks td {height:var(--snap-row);font-size:16px;line-height:24px}
 .ranks td:first-child {font-size:14px;line-height:18px}
+.ranks tbody tr:hover {background:var(--field)}
 .rank-label {display:flex;align-items:center;gap:4px}
 .rank-label .small {display:block;line-height:16px}
 .rank-number {width:21px;flex:none;text-align:center}
@@ -159,12 +166,13 @@ code,.numeric,time {font-family:var(--mono);font-variant-numeric:tabular-nums}
 .repo-card details summary {color:var(--focus);font-size:14px}
 .repo-card details p {overflow-wrap:anywhere}
 .suggest {position:relative;min-width:0}
-.suggest-menu {position:absolute;z-index:3;top:100%;inset-inline:0;max-height:240px;overflow-y:auto;background:var(--raised);border:1px solid var(--control);border-radius:var(--r-control);padding:4px}
+.suggest-menu {position:absolute;z-index:3;top:100%;inset-inline:0;max-height:240px;overflow-y:auto;background:var(--panel);border:1px solid var(--control);border-radius:var(--r-control);box-shadow:0 4px 16px #15243a1c;padding:4px}
 .suggest-menu [role="option"] {display:block;width:100%;border:0;text-align:left;background:transparent;overflow-wrap:anywhere}
-.suggest-menu [aria-selected="true"] {outline:1px solid var(--focus);outline-offset:-1px;background:var(--panel)}
+.suggest-menu [aria-selected="true"] {outline:1px solid var(--focus);outline-offset:-1px;background:var(--active-soft)}
 .search-row {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
 .search-row input {width:100%}
 .hist-candidates .seed-list {padding-block:4px}
+.hist-candidates button[aria-pressed="true"] {background:var(--active-soft);border-color:var(--active);color:var(--active)}
 .hist-grid {display:grid;gap:8px}
 .hist-pair,.hist-head {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);min-width:0}
 .hist-head > div {min-width:0;overflow-wrap:anywhere}
@@ -193,8 +201,11 @@ code,.numeric,time {font-family:var(--mono);font-variant-numeric:tabular-nums}
 @media (max-width:599px) {
   :root {--page-pad:16px;--gap:12px;--top:52px;--top-space:12px;--lab-gap:12px;--control-h:44px;--chart-gap:4px;--chart-title:44px;--plot-h:236px;--surfer-h:44px;--snap-row:52px}
   button,select {min-height:44px}
-  .brand {display:none}
-  .nav {width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  .topbar .shell {gap:8px}
+  .brand-title {display:none}
+  .brand-mark {width:28px;height:28px}
+  .brand-mark svg {width:18px;height:18px}
+  .nav {flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
   .nav button {padding-inline:2px;font-size:15px}
   .view-switch .long-label {display:none}
   .view-switch .short-label {display:inline}
@@ -242,7 +253,14 @@ code,.numeric,time {font-family:var(--mono);font-variant-numeric:tabular-nums}
 <body>
 <header class="topbar">
   <div class="shell">
-    <span class="brand">Web Studio</span>
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" role="img" aria-label="GitHub" fill="currentColor">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+        </svg>
+      </span>
+      <span class="brand-title">Web Studio</span>
+    </div>
     <nav class="nav" aria-label="Web Studio 导航">
       <button type="button" data-page="lab" aria-label="训练曲线实验室" aria-current="page"><span class="long-label">训练曲线实验室</span><span class="short-label">训练曲线</span></button>
       <button type="button" data-page="live" aria-label="我的 GitHub 实时推荐"><span class="long-label">我的 GitHub 实时推荐</span><span class="short-label">实时推荐</span></button>
@@ -424,12 +442,12 @@ function feedback(id, message = "", error = false, action = "") {
 
 const mobile = matchMedia("(max-width:599px)");
 const MODEL_SERIES = [
-  {run:"igd_gcn_final", short:"IGD-GCN", color:"#2dd4bf", symbol:"circle", dash:"", width:3.5},
-  {run:"lightgcn_none_g1.0_s42_d64_uniform-rate_kr0.5", short:"FREEDOM 0.5", color:"#f0b44c", symbol:"diamond", dash:"9 4", width:3},
-  {run:"lightgcn_none_g1.0_s42_d64_none", short:"原版 LightGCN", color:"#cbd5e1", symbol:"square", dash:"", width:2.25},
-  {run:"lightgcn_none_g1.0_s42_d64_random", short:"Random DropEdge", color:"#60a5fa", symbol:"triangle", dash:"5 4", width:2.25},
-  {run:"ngcf_none_g1.0_s42_d64_none", short:"NGCF", color:"#f46a6a", symbol:"cross", dash:"2 4", width:2.25},
-  {run:"mf_none_g1.0_s42_d64_none", short:"MF-BPR", color:"#a78bfa", symbol:"plus", dash:"10 3 2 3", width:2.25}
+  {run:"igd_gcn_final", short:"IGD-GCN", color:"var(--igd)", symbol:"circle", dash:"", width:3.5},
+  {run:"lightgcn_none_g1.0_s42_d64_uniform-rate_kr0.5", short:"FREEDOM 0.5", color:"var(--freedom)", symbol:"diamond", dash:"9 4", width:3},
+  {run:"lightgcn_none_g1.0_s42_d64_none", short:"原版 LightGCN", color:"var(--lightgcn)", symbol:"square", dash:"", width:2.25},
+  {run:"lightgcn_none_g1.0_s42_d64_random", short:"Random DropEdge", color:"var(--dropedge)", symbol:"triangle", dash:"5 4", width:2.25},
+  {run:"ngcf_none_g1.0_s42_d64_none", short:"NGCF", color:"var(--ngcf)", symbol:"cross", dash:"2 4", width:2.25},
+  {run:"mf_none_g1.0_s42_d64_none", short:"MF-BPR", color:"var(--mf)", symbol:"plus", dash:"10 3 2 3", width:2.25}
 ];
 const ALLOWED_RUNS = new Set(MODEL_SERIES.map(s => s.run));
 const METRICS = {
@@ -707,7 +725,7 @@ function renderActiveChart() {
   const font = mobile.matches ? 12 : 14;
   const plotTitle = trajectory ? "验证集精度与去偏演化轨迹" : `${METRICS[key].label}逐轮曲线`;
   const axis = (pos,text,offset,anchor) => `<text x="${pos}" y="${offset}" text-anchor="${anchor}" fill="var(--muted)" font-family="var(--mono)" font-size="${font}">${escapeHtml(text)}</text>`;
-  const horizontal = yAxis.ticks.map(t => `<path d="M${left} ${y(t)}H${right}" stroke="var(--grid)"/>${axis(left-8,axisText(t,key,yAxis.step),y(t)+4,"end")}`).join("");
+  const horizontal = yAxis.ticks.map(t => `<path d="M${left} ${y(t)}H${right}" stroke="var(--plot-grid)"/>${axis(left-8,axisText(t,key,yAxis.step),y(t)+4,"end")}`).join("");
   let lastLabel = -Infinity;
   const horizontalTicks = trajectory ? xAxis.ticks.map((v,i,arr) => ({px:x(v),label:axisText(v,lab.x,xAxis.step),last:i===arr.length-1}))
     : rounds.map((e,i) => ({px:epochX(e),label:e,last:i===rounds.length-1}));
